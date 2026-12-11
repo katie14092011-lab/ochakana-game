@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ochakana v6.0 — Learn Japanese Kana Easily</title>
+    <title>Ochakana v6.1 — Học bảng chữ không khó</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -720,6 +720,12 @@
                     <span id="ambient-motion-text" class="hidden lg:inline">Cảnh: Động</span>
                 </button>
 
+                <!-- NÚT BẬT/TẮT ÂM THANH TOÀN CỤC -->
+                <button onclick="toggleGlobalSound()" id="global-sound-btn" title="Bật/Tắt toàn bộ âm thanh & giọng đọc" class="flex items-center gap-1 bg-lemonCream hover:bg-matchaGreen hover:text-white px-2.5 py-1.5 rounded-xl border border-matchaDark text-xs font-bold text-matchaDark transition shadow-sm">
+                    <span id="global-sound-icon">🔊</span>
+                    <span id="global-sound-text" class="hidden md:inline">Âm: Bật</span>
+                </button>
+
                 <!-- NÚT CHUYỂN NGÔN NGỮ VI/EN -->
                 <button onclick="toggleLanguage()" class="flex items-center gap-1 bg-lemonCream hover:bg-matchaGreen hover:text-white px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-matchaDark text-xs font-bold text-matchaDark transition shadow-sm">
                     <i data-lucide="globe" class="w-4 h-4"></i>
@@ -757,7 +763,7 @@
         <div id="global-ocha-banner" class="hidden bg-gradient-to-r from-lemonCream via-creamCard to-lemonCream border-2 border-matchaDark p-3 sm:p-4 rounded-2xl shadow-sm flex items-center justify-between max-w-5xl mx-auto w-full">
             <div class="flex items-center space-x-3 sm:space-x-4">
                 <div class="relative w-16 h-20 sm:w-20 sm:h-24 flex-shrink-0 animate-float">
-                    <svg viewBox="0 0 120 150" class="w-full h-full drop-shadow-md">
+                    <svg id="ocha-avatar-kids" viewBox="0 0 120 150" class="w-full h-full drop-shadow-md">
                         <path d="M 32 55 C 28 32, 92 32, 88 55 L 88 68 C 86 64, 83 60, 82 56 L 38 56 C 37 60, 34 64, 32 68 Z" fill="#3B231C"/>
                         <circle cx="60" cy="21" r="16" fill="#3B231C" stroke="#24140F" stroke-width="2"/>
                         <circle cx="52" cy="17" r="2" fill="#FFFFFF"/>
@@ -805,6 +811,51 @@
                         <circle cx="48" cy="133" r="3" fill="#FFFFFF" opacity="0.8"/>
                         <rect x="43" y="140" width="14" height="5" rx="2" fill="#1C3B2B"/>
                         <rect x="63" y="140" width="14" height="5" rx="2" fill="#1C3B2B"/>
+                    </svg>
+                    <!-- Ocha-chan phiên bản Geisha Kimono xanh cầm quạt (Lộ trình Tiêu chuẩn ≥ 11 tuổi) -->
+                    <svg id="ocha-avatar-adult" viewBox="0 0 120 150" class="hidden w-full h-full drop-shadow-md">
+                        <!-- Tóc búi Shimada truyền thống -->
+                        <ellipse cx="60" cy="24" rx="22" ry="14" fill="#1F1714" stroke="#0F0B0A" stroke-width="1.8"/>
+                        <ellipse cx="38" cy="40" rx="10" ry="14" fill="#1F1714"/>
+                        <ellipse cx="82" cy="40" rx="10" ry="14" fill="#1F1714"/>
+                        <path d="M 38 28 Q 60 15 82 28 Q 78 35 60 32 Q 42 35 38 28 Z" fill="#C2410C" stroke="#FACC15" stroke-width="1.2"/>
+                        <!-- Trâm cài Kanzashi hoa trà -->
+                        <line x1="78" y1="22" x2="104" y2="16" stroke="#FACC15" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="83" cy="25" r="4.5" fill="#FDE68A" stroke="#B45309" stroke-width="1"/>
+                        <circle cx="90" cy="29" r="3.6" fill="#FFFFFF" stroke="#D97706" stroke-width="0.9"/>
+                        <path d="M 85 32 L 83 45 M 89 33 L 91 46" stroke="#FCA5A5" stroke-width="1.8" stroke-linecap="round"/>
+                        <!-- Cổ thanh mảnh & khuôn mặt Geisha -->
+                        <rect x="54" y="69" width="12" height="12" rx="3" fill="#FFF7F2"/>
+                        <path d="M 41 43 C 41 28, 79 28, 79 43 C 79 62, 71 73, 60 73 C 49 73, 41 62, 41 43 Z" fill="#FFF9F5" stroke="#24140F" stroke-width="1.8"/>
+                        <path d="M 40 43 C 42 29, 78 29, 80 43 C 72 34, 48 34, 40 43 Z" fill="#1F1714"/>
+                        <!-- Đôi mắt thanh tú & môi đỏ -->
+                        <path d="M 47 48 Q 51 46 55 48" stroke="#24140F" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+                        <path d="M 65 48 Q 69 46 73 48" stroke="#24140F" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+                        <path d="M 47 53 Q 51 50.5 55 53 Q 51 55.5 47 53 Z" fill="#1F1714"/>
+                        <path d="M 65 53 Q 69 50.5 73 53 Q 69 55.5 65 53 Z" fill="#1F1714"/>
+                        <circle cx="50" cy="52.4" r="1" fill="#FFFFFF"/>
+                        <circle cx="68" cy="52.4" r="1" fill="#FFFFFF"/>
+                        <ellipse cx="45" cy="58" rx="3.8" ry="2" fill="#FDA4AF" opacity="0.65"/>
+                        <ellipse cx="75" cy="58" rx="3.8" ry="2" fill="#FDA4AF" opacity="0.65"/>
+                        <path d="M 56.5 63 Q 60 66 63.5 63 Q 60 61.5 56.5 63 Z" fill="#DC2626"/>
+                        <!-- Áo Kimono xanh trà truyền thống & cổ áo trắng -->
+                        <path d="M 30 82 L 15 112 L 28 124 L 38 112 L 38 140 L 82 140 L 82 112 L 92 124 L 105 112 L 90 82 Z" fill="#2E5038" stroke="#14291E" stroke-width="2"/>
+                        <path d="M 42 81 L 60 99 L 78 81 L 72 79 L 60 91 L 48 79 Z" fill="#FFFFFF" stroke="#14291E" stroke-width="1.5"/>
+                        <path d="M 45 81 L 60 95 L 75 81" fill="none" stroke="#FACC15" stroke-width="1.6"/>
+                        <!-- Đai lưng Obi gấm vàng xanh -->
+                        <rect x="38" y="102" width="44" height="17" fill="#1C3B2B" stroke="#14291E" stroke-width="1.8"/>
+                        <line x1="38" y1="110.5" x2="82" y2="110.5" stroke="#FACC15" stroke-width="2.6"/>
+                        <rect x="55" y="107" width="10" height="7" rx="2" fill="#DC2626" stroke="#FACC15" stroke-width="1.2"/>
+                        <!-- Hoa văn tà áo Kimono -->
+                        <circle cx="48" cy="128" r="3.5" fill="#A7F3D0" opacity="0.75"/>
+                        <circle cx="70" cy="132" r="4" fill="#FDE68A" opacity="0.75"/>
+                        <!-- Quạt giấy Sensu cầm tay thanh lịch -->
+                        <path d="M 74 108 L 104 82 A 34 34 0 0 1 112 114 Z" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+                        <path d="M 74 108 L 107 95 M 74 108 L 110 105" stroke="#D97706" stroke-width="1" opacity="0.75"/>
+                        <circle cx="98" cy="98" r="5" fill="#DC2626" opacity="0.82"/>
+                        <!-- Guốc gỗ Zori -->
+                        <rect x="44" y="140" width="13" height="5" rx="2" fill="#14291E"/>
+                        <rect x="63" y="140" width="13" height="5" rx="2" fill="#14291E"/>
                     </svg>
                 </div>
 
@@ -1856,6 +1907,26 @@
         let isTimerPaused = false;
         let isAdminSessionUnlocked = false;
         let isPraiseVoiceEnabled = true;
+        let isGlobalSoundEnabled = true;
+        try {
+            const savedGlobalSound = localStorage.getItem('ochakana_voice_enabled');
+            if (savedGlobalSound === 'false') isGlobalSoundEnabled = false;
+        } catch (e) {}
+
+        function toggleGlobalSound() {
+            isGlobalSoundEnabled = !isGlobalSoundEnabled;
+            safeLocalSet('ochakana_voice_enabled', isGlobalSoundEnabled ? 'true' : 'false');
+            if (!isGlobalSoundEnabled) {
+                if ('speechSynthesis' in window) {
+                    try { window.speechSynthesis.cancel(); } catch (e) {}
+                }
+                if (typeof currentOnlineTtsAudio !== 'undefined' && currentOnlineTtsAudio) {
+                    try { currentOnlineTtsAudio.pause(); } catch (e) {}
+                    currentOnlineTtsAudio = null;
+                }
+            }
+            applyLanguageUI();
+        }
         const MASTERY_THRESHOLD = 80; // Yêu cầu tối thiểu 80% câu đúng để mở khóa màn tiếp theo
 
         function escapeHtml(str) {
@@ -2046,6 +2117,18 @@
             const galBtn = document.getElementById('btn-open-image-gallery');
             const artbookBtn = document.getElementById('btn-open-sg-artbook');
 
+            const ochaKidsEl = document.getElementById('ocha-avatar-kids');
+            const ochaAdultEl = document.getElementById('ocha-avatar-adult');
+            if (ochaKidsEl && ochaAdultEl) {
+                if (kids) {
+                    ochaKidsEl.classList.remove('hidden');
+                    ochaAdultEl.classList.add('hidden');
+                } else {
+                    ochaKidsEl.classList.add('hidden');
+                    ochaAdultEl.classList.remove('hidden');
+                }
+            }
+
             if (kids) {
                 badge.className = 'inline-block bg-pink-100 text-pink-950 border border-pink-400 px-3 py-1 rounded-full text-xs font-extrabold shadow-xs';
                 badge.innerText = isEn
@@ -2213,6 +2296,13 @@
             document.getElementById('praise-voice-text').innerText = isEn
                 ? (isPraiseVoiceEnabled ? 'Praise: ON' : 'Praise: OFF')
                 : (isPraiseVoiceEnabled ? 'Khen: Bật' : 'Khen: Tắt');
+
+            const gsIcon = document.getElementById('global-sound-icon');
+            const gsText = document.getElementById('global-sound-text');
+            if (gsIcon) gsIcon.innerText = isGlobalSoundEnabled ? '🔊' : '🔇';
+            if (gsText) gsText.innerText = isEn
+                ? (isGlobalSoundEnabled ? 'Sound: ON' : 'Sound: OFF')
+                : (isGlobalSoundEnabled ? 'Âm: Bật' : 'Âm: Tắt');
 
             document.getElementById('login-title').innerText = isEn ? 'WELCOME, FELLOW LEARNER!' : 'CHÀO MỪNG ĐỒNG HỌC!';
             document.getElementById('login-sub').innerText = isEn
@@ -2408,6 +2498,7 @@
         }
 
         function playWrongSound() {
+            if (!isGlobalSoundEnabled) return;
             const ctx = getSharedAudioContext();
             if (ctx) {
                 const osc = ctx.createOscillator();
@@ -2425,6 +2516,7 @@
         }
 
         function playClapSound() {
+            if (!isGlobalSoundEnabled) return;
             const ctx = getSharedAudioContext();
             if (ctx) {
                 const osc = ctx.createOscillator();
@@ -4689,6 +4781,7 @@
         }
 
         function playJapaneseSpeech(text, rate = 0.85, options = {}) {
+            if (!isGlobalSoundEnabled) return;
             if (!text) return;
 
             const isPraise = Boolean(options.isPraise);
@@ -4934,6 +5027,7 @@
         ];
 
         function playKotoPluck(freq) {
+            if (!isGlobalSoundEnabled) return;
             try {
                 const ctx = getSharedAudioContext();
                 const now = ctx.currentTime;
@@ -4990,6 +5084,7 @@
         }
 
         function playGlassChime() {
+            if (!isGlobalSoundEnabled) return;
             try {
                 const ctx = getSharedAudioContext();
                 const now = ctx.currentTime;
@@ -6401,6 +6496,7 @@
         let shishiTimer = null;
 
         function playShishiodoshiTok() {
+            if (!isGlobalSoundEnabled) return;
             try {
                 const ctx = getSharedAudioContext();
                 if (!ctx || ctx.state !== 'running') return;
@@ -6487,7 +6583,7 @@
             // Gảy hợp âm Koto chào mừng nhẹ nhàng
             try {
                 const ctx = getSharedAudioContext();
-                if (ctx) {
+                if (ctx && isGlobalSoundEnabled) {
                     [293.66, 329.63, 440.0, 587.33].forEach((freq, idx) => {
                         const osc = ctx.createOscillator();
                         const g = ctx.createGain();
