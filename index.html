@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ochakana v7 — Học bảng chữ không khó</title>
+    <title>Ochakana v6.1 — Học bảng chữ không khó</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -1108,10 +1108,10 @@
                 <div class="flex flex-wrap justify-between items-center gap-2 border-b border-beigeBorder pb-3">
                     <div class="flex items-center gap-2 flex-wrap">
                         <span id="kids-piano-badge" class="bg-amber-100 text-amber-950 border border-amber-400 px-3 py-1 rounded-full text-xs font-extrabold">
-                            🪕 MÀN 1: ĐÀN KOTO KANA & TẬP VIẾT (46 CHỮ)
+                            🪕 STAGE 1: KOTO KANA & STROKE TRACING (46 CHARS)
                         </span>
                         <span class="bg-lemonCream text-matchaDark border border-matchaGreen/40 px-3 py-1 rounded-full text-xs font-bold">
-                            ⭐ <span id="kp-plucked-lbl">Đã gảy:</span> <span id="kids-practiced-count">0</span> <span id="kp-plucked-unit">chữ</span>
+                            ⭐ Plucked: <span id="kids-practiced-count">0</span> chars
                         </span>
                     </div>
                     <div class="flex items-center gap-1.5 flex-wrap">
@@ -1119,7 +1119,7 @@
                         <button type="button" onclick="setKidsPianoScript('katakana')" id="btn-kp-kata" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-matchaDark bg-white text-matchaDark transition">Katakana</button>
                         <button type="button" onclick="setKidsPianoScript('mix')" id="btn-kp-mix" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-matchaDark bg-white text-matchaDark transition">Mix 🍃</button>
                         <button type="button" onclick="completeKidsPianoStage()" class="ml-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs shadow-md transition flex items-center gap-1">
-                            <span id="kp-complete-btn-txt">Hoàn thành & Mở màn sau</span> <span>🎉</span>
+                            <span>Complete & Unlock Next</span> <span>🎉</span>
                         </button>
                     </div>
                 </div>
@@ -1128,8 +1128,8 @@
                     <!-- CỘT TRÁI: CÂY ĐÀN KOTO 5 DÂY CHUYỂN THEO HÀNG -->
                     <div class="lg:col-span-7 bg-gradient-to-b from-amber-950 to-stone-900 p-3.5 sm:p-4 rounded-2xl border-2 border-matchaDark shadow-inner space-y-3">
                         <div class="flex justify-between items-center text-amber-200 text-xs font-bold px-1 flex-wrap gap-1">
-                            <span id="kp-koto-hint">🪕 Chạm dây đàn Koto để gảy nhạc & mở thẻ tập viết!</span>
-                            <span id="kp-koto-subhint" class="text-[11px] text-amber-300/85">Xếp gọn theo từng hàng chữ</span>
+                            <span>🪕 Tap a Koto string to pluck a note & open the tracing card!</span>
+                            <span class="text-[11px] text-amber-300/85">Grouped neatly by row</span>
                         </div>
 
                         <!-- Thanh chuyển hàng chữ cái (Hàng A, K, S...) -->
@@ -1141,14 +1141,14 @@
                             <div class="koto-wood-overlay"></div>
 
                             <div class="relative z-10 flex justify-between items-center pb-1 border-b border-amber-400/30">
-                                <button id="kp-prev-row-btn" type="button" onclick="stepKidsKotoRow(-1)" class="bg-amber-900/90 hover:bg-amber-800 text-amber-100 border border-amber-400/50 px-2.5 py-1 rounded-lg text-xs font-bold transition">
-                                    ◀ Hàng trước
+                                <button type="button" onclick="stepKidsKotoRow(-1)" class="bg-amber-900/90 hover:bg-amber-800 text-amber-100 border border-amber-400/50 px-2.5 py-1 rounded-lg text-xs font-bold transition">
+                                    ◀ Prev Row
                                 </button>
                                 <span id="koto-current-row-label" class="text-xs sm:text-sm font-extrabold text-amber-200 tracking-wide">
                                     Hàng A (あ行)
                                 </span>
-                                <button id="kp-next-row-btn" type="button" onclick="stepKidsKotoRow(1)" class="bg-amber-900/90 hover:bg-amber-800 text-amber-100 border border-amber-400/50 px-2.5 py-1 rounded-lg text-xs font-bold transition">
-                                    Hàng sau ▶
+                                <button type="button" onclick="stepKidsKotoRow(1)" class="bg-amber-900/90 hover:bg-amber-800 text-amber-100 border border-amber-400/50 px-2.5 py-1 rounded-lg text-xs font-bold transition">
+                                    Next Row ▶
                                 </button>
                             </div>
 
@@ -1156,8 +1156,8 @@
                             <div id="kids-piano-rows" class="relative z-10 space-y-1.5 py-1"></div>
 
                             <div class="relative z-10 flex justify-between items-center pt-1 text-[10px] text-amber-200/90">
-                                <span id="kp-ji-hint">🎋 Nhạn đàn (Ji) dịch chuyển theo từng hàng</span>
-                                <button id="kp-strum-btn" type="button" onclick="strumCurrentKotoRow()" class="bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold px-2.5 py-1 rounded-lg text-[11px] shadow transition">
+                                <span>🎋 Nhạn đàn (Ji) dịch chuyển theo từng hàng</span>
+                                <button type="button" onclick="strumCurrentKotoRow()" class="bg-amber-400 hover:bg-amber-300 text-amber-950 font-extrabold px-2.5 py-1 rounded-lg text-[11px] shadow transition">
                                     ✨ Gảy lướt cả hàng
                                 </button>
                             </div>
@@ -1181,14 +1181,14 @@
                                 <div id="kp-front-romaji" class="mt-3 text-2xl font-mono font-extrabold text-matchaGreen uppercase tracking-widest">A</div>
                             </div>
                             <div class="flex justify-center gap-2">
-                                <button id="kp-btn-normal" type="button" onclick="playKidsCurrentKana(0.85)" class="bg-lemonCream hover:bg-matchaGreen hover:text-white text-matchaDark border border-matchaDark px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition">
+                                <button type="button" onclick="playKidsCurrentKana(0.85)" class="bg-lemonCream hover:bg-matchaGreen hover:text-white text-matchaDark border border-matchaDark px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition">
                                     🔊 Nghe chuẩn
                                 </button>
-                                <button id="kp-btn-slow" type="button" onclick="playKidsCurrentKana(0.5)" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-400 px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition">
+                                <button type="button" onclick="playKidsCurrentKana(0.5)" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-400 px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition">
                                     🐢 Đọc chậm
                                 </button>
                             </div>
-                            <p id="kp-front-tip" class="text-[11px] text-stone-500">Bấm <b>"Lật mặt sau: Tập viết ✍️"</b> để xem hoạt ảnh hướng dẫn nét viết và tự tay tập tô chữ mờ nhé!</p>
+                            <p class="text-[11px] text-stone-500">Bấm <b>"Lật mặt sau: Tập viết ✍️"</b> để xem hoạt ảnh hướng dẫn nét viết và tự tay tập tô chữ mờ nhé!</p>
                         </div>
 
                         <!-- MẶT SAU FLASHCARD: CÁCH VIẾT (STROKE ANIMATION) & TẬP TÔ CHỮ MỜ (TRACE CANVAS) -->
@@ -1196,8 +1196,8 @@
                             <!-- 1. Hoạt ảnh hướng dẫn nét viết cơ bản -->
                             <div class="bg-lemonCream/50 border border-matchaDark/40 rounded-2xl p-2.5 space-y-1.5">
                                 <div class="flex justify-between items-center">
-                                    <span class="text-[11px] font-extrabold text-matchaDark"><span id="kp-stroke-lbl">🎬 Cách viết chuẩn</span> (<span id="kp-stroke-count">3</span> <span id="kp-stroke-unit">nét</span>):</span>
-                                    <button id="kp-replay-btn" type="button" onclick="replayKidsStrokeAnimation()" class="text-[11px] bg-matchaDark hover:bg-matchaGreen text-white font-bold px-2.5 py-0.5 rounded-lg transition">
+                                    <span class="text-[11px] font-extrabold text-matchaDark">🎬 Cách viết chuẩn (<span id="kp-stroke-count">3</span> nét):</span>
+                                    <button type="button" onclick="replayKidsStrokeAnimation()" class="text-[11px] bg-matchaDark hover:bg-matchaGreen text-white font-bold px-2.5 py-0.5 rounded-lg transition">
                                         ▶ Xem nét viết
                                     </button>
                                 </div>
@@ -1214,7 +1214,7 @@
                             <!-- 2. Khung ô ly tập tô chữ mờ (Trace Canvas) -->
                             <div class="space-y-2">
                                 <div class="flex justify-between items-center flex-wrap gap-1">
-                                    <span id="kp-trace-title" class="text-[11px] font-extrabold text-matchaDark">✍️ Khung ô ly tập tô chữ mờ:</span>
+                                    <span class="text-[11px] font-extrabold text-matchaDark">✍️ Khung ô ly tập tô chữ mờ:</span>
                                     <button type="button" onclick="toggleTraceGuide()" id="kp-guide-toggle-btn" class="text-[10px] font-bold px-2 py-0.5 rounded-md border border-matchaDark bg-lemonCream text-matchaDark">
                                         👁️ Chữ mờ: Bật
                                     </button>
@@ -1230,13 +1230,13 @@
                                         <button type="button" onclick="setTraceColor('#9333ea', this)" class="trace-color-btn w-5 h-5 rounded-full bg-purple-600"></button>
                                     </div>
                                     <div class="flex items-center gap-1">
-                                        <button id="kp-size-thin" type="button" onclick="setTraceWidth(6, this)" class="trace-size-btn px-1.5 py-0.5 text-[10px] font-bold rounded bg-white border border-stone-300">Mảnh</button>
-                                        <button id="kp-size-med" type="button" onclick="setTraceWidth(10, this)" class="trace-size-btn px-1.5 py-0.5 text-[10px] font-bold rounded bg-matchaDark text-white border border-matchaDark">Vừa</button>
-                                        <button id="kp-size-bold" type="button" onclick="setTraceWidth(15, this)" class="trace-size-btn px-1.5 py-0.5 text-[10px] font-bold rounded bg-white border border-stone-300">Đậm</button>
+                                        <button type="button" onclick="setTraceWidth(6, this)" class="trace-size-btn px-1.5 py-0.5 text-[10px] font-bold rounded bg-white border border-stone-300">Mảnh</button>
+                                        <button type="button" onclick="setTraceWidth(10, this)" class="trace-size-btn px-1.5 py-0.5 text-[10px] font-bold rounded bg-matchaDark text-white border border-matchaDark">Vừa</button>
+                                        <button type="button" onclick="setTraceWidth(15, this)" class="trace-size-btn px-1.5 py-0.5 text-[10px] font-bold rounded bg-white border border-stone-300">Đậm</button>
                                     </div>
                                     <div class="flex items-center gap-1">
-                                        <button id="kp-undo-btn" type="button" onclick="undoTraceCanvas()" class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300">↩️ Lùi</button>
-                                        <button id="kp-clear-btn" type="button" onclick="clearTraceCanvas()" class="px-2 py-0.5 text-[10px] font-bold rounded bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300">🗑️ Xóa</button>
+                                        <button type="button" onclick="undoTraceCanvas()" class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300">↩️ Lùi</button>
+                                        <button type="button" onclick="clearTraceCanvas()" class="px-2 py-0.5 text-[10px] font-bold rounded bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300">🗑️ Xóa</button>
                                     </div>
                                 </div>
 
@@ -1351,8 +1351,8 @@
                         </div>
                         <label id="s3-img-upload-placeholder" class="hidden cursor-pointer flex flex-col items-center justify-center gap-1 py-2.5 px-3 rounded-2xl border-2 border-dashed border-matchaDark/50 bg-white/75 hover:bg-lemonCream/70 text-matchaDark transition">
                             <span class="text-lg">🖼️</span>
-                            <span id="s3-upload-title" class="text-[11px] font-bold">Tải ảnh minh họa cho từ này</span>
-                            <span id="s3-upload-sub" class="text-[10px] text-stone-500">(Chỉ Quản trị viên • Tự động lưu cố định)</span>
+                            <span class="text-[11px] font-bold">Upload illustration for this word</span>
+                            <span class="text-[10px] text-stone-500">(Admin only • Saved automatically)</span>
                             <input type="file" accept="image/*" class="hidden" onchange="handleStage4ImageUpload(event)">
                         </label>
                     </div>
@@ -1444,7 +1444,7 @@
                                 <div id="m5-p1-char-name" class="text-xs sm:text-sm font-extrabold truncate">Nhân vật Anime</div>
                                 <div class="flex items-center gap-1.5 flex-shrink-0">
                                     <label id="m5-p1-admin-upload-lbl" class="hidden cursor-pointer inline-flex items-center gap-1 bg-amber-400 hover:bg-amber-300 text-matchaBlack text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow transition">
-                                        <span id="m5-p1-upload-txt">📷 Tải ảnh</span>
+                                        <span>📷 Upload</span>
                                         <input type="file" accept="image/*" class="hidden" onchange="handleStage6CurrentCharUpload(event)">
                                     </label>
                                     <button id="m5-p1-remove-img-btn" type="button" onclick="removeCurrentStage6CharImage()" class="hidden bg-rose-500 hover:bg-rose-600 text-white text-[10px] font-bold px-2 py-1 rounded-lg shadow transition" title="Xóa ảnh">✕</button>
@@ -1925,9 +1925,6 @@
                     currentOnlineTtsAudio = null;
                 }
             }
-            if (typeof updateZenWaterAmbienceState === 'function') {
-                updateZenWaterAmbienceState();
-            }
             applyLanguageUI();
         }
         const MASTERY_THRESHOLD = 80; // Yêu cầu tối thiểu 80% câu đúng để mở khóa màn tiếp theo
@@ -2354,8 +2351,8 @@
             document.getElementById('st4-desc').innerText = isEn ? 'Shuffled themes & 10 questions: Anime, Greetings, Places, Food.' : 'Xáo trộn chủ đề & 10 câu hỏi: Anime, Câu chào, Địa danh, Món ăn.';
             document.getElementById('st5-title').innerText = isEn ? 'Iroha Karuta (25 Proverbs Pool)' : 'Iroha Karuta (Kho 25 Tục Ngữ)';
             document.getElementById('st5-desc').innerText = isEn ? 'Draws 10 random Torifuda cards from 25 Japanese proverbs.' : 'Bốc ngẫu nhiên 10 thẻ Torifuda từ kho 25 câu tục ngữ không trùng lặp.';
-            document.getElementById('st6-title').innerText = isEn ? 'Fill Hole & Anime Quotes (35 Pool)' : 'Đục Lỗ & Nối Thoại Anime';
-            document.getElementById('st6-desc').innerText = isEn ? 'Draws 8 random iconic quotes from a 35-quote Anime pool (7 classic Anime, separate timer per round).' : 'Bốc ngẫu nhiên 8 câu từ kho 35 câu thoại từ 7 bộ Anime kinh điển (mỗi vòng tính giờ riêng).';
+            document.getElementById('st6-title').innerText = isEn ? 'Fill Hole & Anime Quotes (20 Pool)' : 'Đục Lỗ & Nối Thoại Anime';
+            document.getElementById('st6-desc').innerText = isEn ? 'Draws 8 random iconic quotes from a 20-quote Anime pool (separate timer per round).' : 'Bốc ngẫu nhiên 8 câu từ kho 35 câu thoại từ 7 bộ Anime kinh điển (mỗi vòng tính giờ riêng).';
 
             document.getElementById('kana-chart-title').innerText = isEn ? '📖 Japanese Kana Chart (Tap any character to listen)' : '📖 Bảng Chữ Cái Tiếng Nhật (Bấm vào chữ để nghe)';
             document.getElementById('kana-chart-sub').innerText = isEn ? 'Practice standard pronunciation before entering the stages!' : 'Luyện nghe phát âm chuẩn trước khi bước vào các màn thi đấu!';
@@ -2481,63 +2478,6 @@
                 const curArt = STAINED_GLASS_ARTS[currentSgArtKey];
                 const sgTitle = document.getElementById('sg-current-art-title');
                 if (sgTitle) sgTitle.innerText = isEn ? curArt.title : (curArt.titleVi || curArt.title);
-            }
-            const ttsBadge = document.getElementById('tts-mode-badge-text');
-            if (ttsBadge && typeof preferOnlineJapaneseTts !== 'undefined') {
-                ttsBadge.innerText = preferOnlineJapaneseTts ? 'Online HD' : (isEn ? 'Auto (ja-JP)' : 'Tự động (ja-JP)');
-            }
-            const s3UpTitle = document.getElementById('s3-upload-title');
-            if (s3UpTitle) s3UpTitle.innerText = isEn ? 'Upload illustration for this word' : 'Tải ảnh minh họa cho từ này';
-            const s3UpSub = document.getElementById('s3-upload-sub');
-            if (s3UpSub) s3UpSub.innerText = isEn ? '(Admin only • Saved automatically)' : '(Chỉ Quản trị viên • Tự động lưu cố định)';
-            const m5UpTxt = document.getElementById('m5-p1-upload-txt');
-            if (m5UpTxt) m5UpTxt.innerText = isEn ? '📷 Upload' : '📷 Tải ảnh';
-
-            // Đồng bộ song ngữ màn Đàn Koto & Tập Viết (Thiếu Nhi)
-            const kpBadge = document.getElementById('kids-piano-badge');
-            if (kpBadge && typeof kidsPianoStageNum !== 'undefined') {
-                kpBadge.innerText = kidsPianoStageNum === 1
-                    ? (isEn ? '🪕 STAGE 1: KOTO KANA & STROKE TRACING (46 CHARS)' : '🪕 MÀN 1: ĐÀN KOTO KANA & TẬP VIẾT (46 CHỮ)')
-                    : (isEn ? '🪕 STAGE 2: KOTO TEN-TEN & MARU (25 CHARS)' : '🪕 MÀN 2: ĐÀN KOTO TEN-TEN & MARU (25 CHỮ)');
-            }
-            const setTxt = (id, en, vi) => { const el = document.getElementById(id); if (el) el.innerText = isEn ? en : vi; };
-            setTxt('kp-plucked-lbl', 'Plucked:', 'Đã gảy:');
-            setTxt('kp-plucked-unit', 'chars', 'chữ');
-            setTxt('kp-complete-btn-txt', 'Complete & Unlock Next', 'Hoàn thành & Mở màn sau');
-            setTxt('kp-koto-hint', '🪕 Tap a Koto string to pluck a note & open the tracing card!', '🪕 Chạm dây đàn Koto để gảy nhạc & mở thẻ tập viết!');
-            setTxt('kp-koto-subhint', 'Grouped neatly by row', 'Xếp gọn theo từng hàng chữ');
-            setTxt('kp-prev-row-btn', '◀ Prev Row', '◀ Hàng trước');
-            setTxt('kp-next-row-btn', 'Next Row ▶', 'Hàng sau ▶');
-            setTxt('kp-ji-hint', '🎋 Movable Koto bridges (Ji) shift with each row', '🎋 Nhạn đàn (Ji) dịch chuyển theo từng hàng');
-            setTxt('kp-strum-btn', '✨ Strum Full Row', '✨ Gảy lướt cả hàng');
-            setTxt('kp-btn-normal', '🔊 Normal', '🔊 Nghe chuẩn');
-            setTxt('kp-btn-slow', '🐢 Slow', '🐢 Đọc chậm');
-            setTxt('kp-stroke-lbl', '🎬 Stroke Order', '🎬 Cách viết chuẩn');
-            setTxt('kp-stroke-unit', 'strokes', 'nét');
-            setTxt('kp-replay-btn', '▶ Replay Strokes', '▶ Xem nét viết');
-            setTxt('kp-trace-title', '✍️ Tracing Practice Box:', '✍️ Khung ô ly tập tô chữ mờ:');
-            setTxt('kp-size-thin', 'Thin', 'Mảnh');
-            setTxt('kp-size-med', 'Med', 'Vừa');
-            setTxt('kp-size-bold', 'Bold', 'Đậm');
-            setTxt('kp-undo-btn', '↩️ Undo', '↩️ Lùi');
-            setTxt('kp-clear-btn', '🗑️ Clear', '🗑️ Xóa');
-            const kpTip = document.getElementById('kp-front-tip');
-            if (kpTip) {
-                kpTip.innerHTML = isEn
-                    ? 'Tap <b>"Flip to Back: Trace ✍️"</b> to watch the stroke order animation and practice tracing!'
-                    : 'Bấm <b>"Lật mặt sau: Tập viết ✍️"</b> để xem hoạt ảnh hướng dẫn nét viết và tự tay tập tô chữ mờ nhé!';
-            }
-            const kpFlipTxt = document.getElementById('kp-flip-btn-text');
-            if (kpFlipTxt && typeof kidsCardIsBack !== 'undefined') {
-                kpFlipTxt.innerText = kidsCardIsBack
-                    ? (isEn ? 'Flip to Front: Kana & Audio 🔊' : 'Lật mặt trước: Chữ & Âm thanh 🔊')
-                    : (isEn ? 'Flip to Back: Trace ✍️' : 'Lật mặt sau: Tập viết ✍️');
-            }
-            const kpGuideBtn = document.getElementById('kp-guide-toggle-btn');
-            if (kpGuideBtn && typeof traceShowGuide !== 'undefined') {
-                kpGuideBtn.innerText = traceShowGuide
-                    ? (isEn ? '👁️ Guide: ON' : '👁️ Chữ mờ: Bật')
-                    : (isEn ? '🙈 Guide: OFF' : '🙈 Chữ mờ: Tắt');
             }
             if (typeof updateArtbookBadgeCounts === 'function') updateArtbookBadgeCounts();
             if (typeof applyAgeTrackUI === 'function') applyAgeTrackUI();
@@ -4796,8 +4736,7 @@
             preferOnlineJapaneseTts = !preferOnlineJapaneseTts;
             safeLocalSet('ochakana_tts_mode_v5', preferOnlineJapaneseTts ? 'online' : 'auto');
             const badge = document.getElementById('tts-mode-badge-text');
-            const isEn = (currentLang === 'EN');
-            if (badge) badge.innerText = preferOnlineJapaneseTts ? 'Online HD' : (isEn ? 'Auto (ja-JP)' : 'Tự động (ja-JP)');
+            if (badge) badge.innerText = preferOnlineJapaneseTts ? 'Online HD' : 'Tự động (ja-JP)';
             playJapaneseSpeech('らりるれろ', 0.85);
         }
 
@@ -5201,11 +5140,9 @@
             const savedList = (profiles[currentStudentName] && profiles[currentStudentName].kidsPracticedKana) || [];
             kidsPracticedSet = new Set(savedList);
 
-            const isEnKp = (currentLang === 'EN');
             document.getElementById('kids-piano-badge').innerText = stageNum === 1
-                ? (isEnKp ? '🪕 STAGE 1: KOTO KANA & STROKE TRACING (46 CHARS)' : '🪕 MÀN 1: ĐÀN KOTO KANA & TẬP VIẾT (46 CHỮ)')
-                : (isEnKp ? '🪕 STAGE 2: KOTO TEN-TEN & MARU (25 CHARS)' : '🪕 MÀN 2: ĐÀN KOTO TEN-TEN & MARU (25 CHỮ)');
-            applyLanguageUI();
+                ? '🪕 MÀN 1: ĐÀN KOTO KANA & TẬP VIẾT (46 CHỮ)'
+                : '🪕 MÀN 2: ĐÀN KOTO TEN-TEN & MARU (25 CHỮ)';
 
             setKidsPianoScript(selectedMode || 'hiragana');
             initTraceCanvasEvents();
@@ -5421,11 +5358,10 @@
             const back = document.getElementById('kp-card-back');
             const btnText = document.getElementById('kp-flip-btn-text');
 
-            const isEnFlip = (currentLang === 'EN');
             if (kidsCardIsBack) {
                 front.classList.add('hidden');
                 back.classList.remove('hidden');
-                btnText.innerText = isEnFlip ? 'Flip to Front: Kana & Audio 🔊' : 'Lật mặt trước: Chữ & Âm thanh 🔊';
+                btnText.innerText = 'Lật mặt trước: Chữ & Âm thanh 🔊';
                 renderKidsStrokeSVG();
                 setTimeout(() => {
                     resizeTraceCanvasIfNeeded();
@@ -5434,7 +5370,7 @@
             } else {
                 back.classList.add('hidden');
                 front.classList.remove('hidden');
-                btnText.innerText = isEnFlip ? 'Flip to Back: Trace ✍️' : 'Lật mặt sau: Tập viết ✍️';
+                btnText.innerText = 'Lật mặt sau: Tập viết ✍️';
             }
         }
 
@@ -5626,10 +5562,7 @@
         function toggleTraceGuide() {
             traceShowGuide = !traceShowGuide;
             const btn = document.getElementById('kp-guide-toggle-btn');
-            const isEn = (currentLang === 'EN');
-            if (btn) btn.innerText = traceShowGuide
-                ? (isEn ? '👁️ Guide: ON' : '👁️ Chữ mờ: Bật')
-                : (isEn ? '🙈 Guide: OFF' : '🙈 Chữ mờ: Tắt');
+            if (btn) btn.innerText = traceShowGuide ? '👁️ Chữ mờ: Bật' : '🙈 Chữ mờ: Tắt';
             redrawTraceCanvas();
         }
 
@@ -5657,9 +5590,7 @@
             saveCurrentStudentProgress();
             updateStageLocksUI();
 
-            alert(currentLang === 'EN'
-                ? `🎉 Awesome job, ${currentStudentName}! You completed Stage ${kidsPianoStageNum} (Koto & Tracing), earned the ${badge.nameEn} badge, and unlocked Stage ${nextSt}!`
-                : `🎉 Tuyệt vời bé ${currentStudentName}! Bé đã hoàn thành Màn ${kidsPianoStageNum} (Đàn Koto & Tập Viết), nhận huy hiệu ${badge.nameVi} và mở khóa Màn ${nextSt}!`);
+            alert(`🎉 Tuyệt vời bé ${currentStudentName}! Bé đã hoàn thành Màn ${kidsPianoStageNum} (Đàn Koto & Tập Viết), nhận huy hiệu ${badge.nameVi} và mở khóa Màn ${nextSt}!`);
             resetToMenu();
         }
 
@@ -6563,100 +6494,6 @@
            ===================================================================== */
         let isZenMotionActive = true;
         let shishiTimer = null;
-        let zenWaterNodes = null;
-        let hasOpenedBambooCurtain = false;
-
-        function startZenWaterAmbience() {
-            if (!isGlobalSoundEnabled || !isZenMotionActive || !hasOpenedBambooCurtain || document.hidden) return;
-            try {
-                const ctx = getSharedAudioContext();
-                if (!ctx) return;
-                if (ctx.state === 'suspended') {
-                    ctx.resume().catch(() => {});
-                }
-                if (zenWaterNodes) {
-                    const now = ctx.currentTime;
-                    zenWaterNodes.masterGain.gain.cancelScheduledValues(now);
-                    zenWaterNodes.masterGain.gain.setTargetAtTime(0.032, now, 0.35);
-                    return;
-                }
-                // Tạo tiếng suối chảy êm dịu bằng bộ lọc bandpass mềm trên nhiễu trắng tuần hoàn
-                const sampleRate = ctx.sampleRate || 44100;
-                const bufferLen = sampleRate * 3;
-                const noiseBuffer = ctx.createBuffer(1, bufferLen, sampleRate);
-                const data = noiseBuffer.getChannelData(0);
-                let lastOut = 0;
-                for (let i = 0; i < bufferLen; i++) {
-                    const white = Math.random() * 2 - 1;
-                    data[i] = (lastOut + (0.045 * white)) / 1.045;
-                    lastOut = data[i];
-                    data[i] *= 2.8;
-                }
-                const src = ctx.createBufferSource();
-                src.buffer = noiseBuffer;
-                src.loop = true;
-
-                const bandpass = ctx.createBiquadFilter();
-                bandpass.type = 'bandpass';
-                bandpass.frequency.value = 680;
-                bandpass.Q.value = 0.9;
-
-                const lfo = ctx.createOscillator();
-                const lfoGain = ctx.createGain();
-                lfo.type = 'sine';
-                lfo.frequency.value = 0.22;
-                lfoGain.gain.value = 180;
-                lfo.connect(lfoGain);
-                lfoGain.connect(bandpass.frequency);
-
-                const masterGain = ctx.createGain();
-                masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-                masterGain.gain.setTargetAtTime(0.032, ctx.currentTime, 0.5);
-
-                src.connect(bandpass);
-                bandpass.connect(masterGain);
-                masterGain.connect(ctx.destination);
-                src.start();
-                lfo.start();
-                zenWaterNodes = { src, lfo, bandpass, masterGain };
-            } catch (e) {}
-        }
-
-        function stopZenWaterAmbience() {
-            if (!zenWaterNodes) return;
-            try {
-                const ctx = getSharedAudioContext();
-                if (ctx) {
-                    const now = ctx.currentTime;
-                    zenWaterNodes.masterGain.gain.cancelScheduledValues(now);
-                    zenWaterNodes.masterGain.gain.setTargetAtTime(0.0001, now, 0.2);
-                }
-            } catch (e) {}
-        }
-
-        function pulseZenWaterPour() {
-            if (!zenWaterNodes || !isGlobalSoundEnabled || !isZenMotionActive) return;
-            try {
-                const ctx = getSharedAudioContext();
-                if (!ctx || ctx.state !== 'running') return;
-                const now = ctx.currentTime;
-                zenWaterNodes.masterGain.gain.cancelScheduledValues(now);
-                zenWaterNodes.masterGain.gain.setTargetAtTime(0.068, now, 0.15);
-                zenWaterNodes.masterGain.gain.setTargetAtTime(0.032, now + 0.85, 0.25);
-            } catch (e) {}
-        }
-
-        function updateZenWaterAmbienceState() {
-            if (isGlobalSoundEnabled && isZenMotionActive && hasOpenedBambooCurtain && !document.hidden) {
-                startZenWaterAmbience();
-            } else {
-                stopZenWaterAmbience();
-            }
-        }
-
-        document.addEventListener('visibilitychange', () => {
-            updateZenWaterAmbienceState();
-        });
 
         function playShishiodoshiTok() {
             if (!isGlobalSoundEnabled) return;
@@ -6706,7 +6543,6 @@
             arm.classList.add('tipping');
             widget.classList.add('shishi-pouring');
             if (statusEl) statusEl.innerText = isEn ? 'Pouring water...' : 'Đang đổ nước...';
-            pulseZenWaterPour();
 
             // Bước 2: Đổ xong bật ngược lại gõ xuống đá kêu "Cốc!"
             setTimeout(() => {
@@ -6737,9 +6573,7 @@
             const badge = document.getElementById('bamboo-curtain-badge');
             if (!curtain || curtain.classList.contains('bamboo-opened')) return;
 
-            hasOpenedBambooCurtain = true;
             getSharedAudioContext();
-            startZenWaterAmbience();
             if (badge) {
                 badge.style.opacity = '0';
                 badge.style.transform = 'scale(0.9)';
@@ -6788,7 +6622,6 @@
                 if (icon) icon.innerText = '⏸️';
                 if (txt) txt.innerText = currentLang === 'EN' ? 'Zen: Off' : 'Cảnh: Tĩnh';
             }
-            updateZenWaterAmbienceState();
         }
 
         // Mở khóa AudioContext tự động ngay khi người dùng chạm lần đầu (hỗ trợ Safari/iOS)
@@ -7072,10 +6905,10 @@ function doPost(e) {
             });
         }
 
-        // Initialize Ochakana v7 defaults (Vietnamese default UI, Kids Artbook visibility, strict Admin image lock, Zen water ambience, Google Sheets sync)
-        (function initOchakanaV7() {
+        // Initialize Ochakana v6.1 defaults (Vietnamese default UI, Kids Artbook visibility, strict Admin image lock, Google Sheets sync)
+        (function initOchakanaV5() {
             const badge = document.getElementById('tts-mode-badge-text');
-            if (badge) badge.innerText = preferOnlineJapaneseTts ? 'Online HD' : (currentLang === 'EN' ? 'Auto (ja-JP)' : 'Tự động (ja-JP)');
+            if (badge) badge.innerText = preferOnlineJapaneseTts ? 'Online HD' : 'Auto (ja-JP)';
             if (typeof applyLanguageUI === 'function') applyLanguageUI();
             if (typeof syncAdminImagePermissionsUI === 'function') syncAdminImagePermissionsUI();
             if (typeof updateArtbookBadgeCounts === 'function') updateArtbookBadgeCounts();
@@ -7085,4 +6918,3 @@ function doPost(e) {
         })();
     </script>
 </body>
-</html>
